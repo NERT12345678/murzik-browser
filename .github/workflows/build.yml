@@ -18,14 +18,20 @@ jobs:
       with:
         node-version: 20
 
-    - name: Install Nativefier
+    - name: Install Dependencies
+      run: npm install
+
+    - name: Build Web Production Static
+      run: npm run build
+
+    - name: Install Electron Packer
       run: npm install -g nativefier
 
-    - name: Package into EXE Fixed
+    - name: Package Code Directly Inside EXE
       run: |
-        nativefier --name "Мурзик" --internal-urls ".*" "https://webcontainer.io" --portable
+        nativefier --name "Мурзик" --file-download --internal-urls ".*" "dist/index.html" --portable
 
-    - name: Upload Finished EXE
+    - name: Upload Working EXE
       uses: actions/upload-artifact@v4
       with:
         name: Murzik-Windows-EXE
