@@ -1,0 +1,36 @@
+name: Build Murzik EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Install Dependencies
+      run: npm install
+
+    - name: Build Project
+      run: npm run build --if-present
+
+    - name: Package into EXE
+      run: |
+        npm install -g nativefier
+        nativefier --name "Мурзик" --internal-urls ".*" "dist/index.html" --portable
+
+    - name: Upload Finished EXE
+      uses: actions/upload-artifact@v4
+      with:
+        name: Murzik-Windows-EXE
+        path: ./*win32-x64/
